@@ -32,15 +32,44 @@
         "command": "nginxEasySwitcher.refresh",
         "title": "刷新nginx配置状态",
         "category": "Nginx Easy Switcher"
+      },
+      {
+        "command": "nginxEasySwitcher.setNginxPath",
+        "title": "设置nginx根目录路径",
+        "category": "Nginx Easy Switcher"
+      },
+      {
+        "command": "nginxEasySwitcher.setServersPath",
+        "title": "设置server配置文件目录",
+        "category": "Nginx Easy Switcher"
       }
     ],
     "configuration": {
       "title": "Nginx Easy Switcher",
       "properties": {
-        "nginxEasySwitcher.projects": {
-          "type": "array",
-          "description": "配置的项目列表",
-          "default": []
+        "nginxEasySwitcher.nginxPath": {
+          "type": "string",
+          "default": "nginx/nginx-1.25.5",
+          "description": "Nginx根目录路径（相对于工作区根目录）",
+          "scope": "resource"
+        },
+        "nginxEasySwitcher.serversPath": {
+          "type": "string",
+          "default": "conf/servers",
+          "description": "Server配置文件目录路径（相对于nginx根目录）",
+          "scope": "resource"
+        },
+        "nginxEasySwitcher.nginxExecutable": {
+          "type": "string",
+          "default": "nginx.exe",
+          "description": "Nginx可执行文件名",
+          "scope": "resource"
+        },
+        "nginxEasySwitcher.tempConfigName": {
+          "type": "string",
+          "default": "temp_nginx.conf",
+          "description": "临时配置文件名称",
+          "scope": "resource"
         }
       }
     }

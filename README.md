@@ -1,357 +1,168 @@
 # Nginx Easy Switcher
 
-一个用于在 VS Code 中轻松切换 nginx 配置文件的扩展。
+一个用于在 VS Code 中轻松切换 nginx 配置文件的扩展插件。
+
+## ✨ 核心特性
+
+- 🚀 **一键切换** - 点击状态栏即可快速切换 nginx 配置
+- 🔄 **自动重启** - 切换配置后自动停止并重启 nginx 服务
+- 📁 **灵活配置** - 支持自定义 nginx 目录和配置文件路径
+- 💾 **状态记忆** - 自动记住当前使用的配置
+- ⚙️ **简单易用** - 无需手动编辑配置文件
 
 ## 🎯 快速开始
 
-1. **安装扩展** → 在 VS Code 扩展市场搜索安装
-2. **添加项目** → 点击 `🔧 Nginx` 图标，选择项目目录
-3. **配置路径** → 指定 nginx 配置文件目录
-4. **开始使用** → 点击配置文件进行切换！
+### 1. 基本使用
 
-**针对您的配置：**
+1. **安装插件** → 在 VS Code 中安装此扩展
+2. **查看状态栏** → 右下角显示 `$(server) Nginx: 配置名称`
+3. **点击状态栏** → 选择要切换的配置文件
+4. **自动完成** → 插件自动停止并重启 nginx
 
-```
-项目路径: E:/llg/vscode-plugins/nginx-easy-switcher/
-nginx路径: E:/llg/vscode-plugins/nginx-easy-switcher/nginx/servers/
-```
+### 2. 默认配置
 
-插件将自动识别您的 3 个配置文件并支持一键切换！
-
-## 🚀 核心功能
-
-### ✅ 真正的 nginx 配置切换
-
-- **智能文件处理**：读取选定的 server 配置文件，自动生成完整 nginx 配置
-- **跨平台支持**：Windows/Linux/Mac 自动适配不同的 nginx 控制命令
-- **安全备份**：切换前自动备份当前配置文件，防止配置丢失
-- **灵活服务控制**：可选择自动重启或手动重启 nginx 服务
-- **智能重启机制**：尝试多种 nginx 重启命令，确保兼容性
-
-### 🎨 直观的用户界面
-
-- **实时状态显示**：清晰标识当前使用的配置文件（✅ 标记）
-- **一键切换**：点击任意配置文件即可切换，无需手动操作
-- **进度反馈**：显示切换进度和状态提示
-- **智能刷新**：切换后自动更新界面显示最新状态
-
-**新增功能：**
-
-- ✅ 在 webview 界面中直接重新配置 nginx 路径（修改后自动关闭界面）
-- 🎨 可视化显示当前使用的配置文件（标记为 ✅）
-- 🔄 实时刷新配置状态，无需重新打开界面
-- 🚪 智能界面管理：配置修改后自动关闭 webview 面板
-- 💾 状态记忆：记住上次选择的配置文件，下次打开时自动高亮显示
-- 🔧 真正的 nginx 服务控制：实际重启 nginx 服务使配置生效
-
-## 功能特性
-
-- 🔧 **一键切换**: 点击状态栏图标快速切换 nginx 配置文件
-- 📁 **多项目支持**: 支持管理多个项目的 nginx 配置
-- 🎨 **美观界面**: 现代化的 webview 界面展示配置信息
-- 📊 **配置概览**: 显示配置文件数量、大小等统计信息
-- 🔄 **实时刷新**: 支持刷新配置状态
-- 💻 **终端集成**: 快速打开项目终端
-- 📂 **目录浏览**: 直接打开 nginx 配置目录
-- 🛠️ **智能诊断**: 当找不到配置文件时提供交互式解决方案
-- ⚙️ **路径配置**: 在 webview 界面中直接重新配置 nginx 路径（修改后自动关闭界面）
-- ✅ **状态显示**: 可视化显示当前使用的配置文件
-- 💾 **状态持久化**: 记住上次选择的配置文件，下次打开时自动显示
-- 🚪 **智能界面管理**: 配置修改后自动关闭 webview 面板
-- 🔧 **真正的 nginx 服务控制**: 实际重启 nginx 服务使配置生效
-- ⚡ **灵活的服务控制**: 可选择自动重启或手动重启 nginx 服务
-
-## 使用方法
-
-### 安装扩展
-
-1. 在 VS Code 扩展市场搜索 "Nginx Easy Switcher"
-2. 点击安装
-3. 重启 VS Code
-
-### 项目配置详解
-
-#### 第一步：添加项目
-
-1. 点击 VS Code 左下角的 `🔧 Nginx` 图标
-2. 选择 "📂 添加项目"
-3. **项目名称**: 输入易记的项目名称（如：我的网站、API 服务等）
-4. **项目路径**: 选择你的项目根目录（建议选择包含代码的目录）
-
-#### 第二步：配置 nginx 路径
-
-这是最关键的配置步骤，nginx 配置文件目录应该指向存放 `.conf` 或 `.nginx` 文件的目录：
-
-**常见配置场景：**
-
-- **开发环境**: 如果你的 nginx 配置文件在项目内的 `nginx/` 或 `config/nginx/` 目录中，请指定该路径
-- **Docker 环境**: 如果使用 Docker，nginx 配置可能在 `/etc/nginx/conf.d/` 或容器内的配置目录
-- **系统 nginx**: 如果使用系统级的 nginx（如 `/etc/nginx/sites-available/`）
-
-#### 第三步：配置 nginx 工作目录（可选）
-
-nginx 工作根目录是 nginx 主程序所在的目录，通常包含 `conf/`、`logs/` 等子目录：
-
-- **开发环境**: 如果 nginx 在项目内，通常是项目根目录或上级目录
-- **Docker 环境**: 通常是容器内的 nginx 安装目录，如 `/etc/nginx/`
-- **系统 nginx**: 通常是 `/etc/nginx/` 或 `/opt/nginx/`
-
-#### 第四步：配置自动重启选项（可选）
-
-选择切换配置后是否自动重启 nginx 服务：
-
-- **自动重启（推荐）**: 切换配置后自动重启 nginx 服务，确保更改立即生效
-- **手动重启**: 只更新配置文件，不重启服务（适用于不想中断服务的情况）
-
-**配置示例：**
+插件默认使用以下路径：
 
 ```
-项目名称: 我的博客
-项目路径: /home/user/my-blog/
-nginx路径: /etc/nginx/sites-available/  （或者留空使用项目路径）
-nginx工作目录: /etc/nginx/  （nginx主程序所在目录）
-自动重启服务: 是  （切换配置后自动重启nginx）
+Nginx根目录: nginx/nginx-1.25.5（相对于工作区根目录）
+Server配置目录: conf/servers（相对于nginx根目录）
 ```
 
-#### 第五步：验证配置
+支持绝对路径和相对路径配置（见下方"配置说明"）。
 
-配置完成后，扩展会自动扫描指定目录中的 nginx 配置文件。如果看到错误提示，请参考故障排除部分。
+## 📖 使用说明
 
-### 使用配置文件
+### 状态栏显示
 
-#### 切换配置文件
+插件激活后会在 VSCode 右下角状态栏显示：
 
-1. 点击状态栏的 `🔧 Nginx` 图标
-2. 选择要管理的项目
-3. 在弹出的 webview 界面中：
-   - **查看概览**: 显示配置文件数量、大小等统计信息
-   - **切换配置**: 点击任意配置文件进行切换（✅ 表示当前使用的配置）
-   - **实时刷新**: 使用 "🔄 刷新数据" 更新配置状态
-   - **快速操作**:
-     - "🔧 打开终端" - 在项目目录中打开终端
-     - "📁 打开配置目录" - 在文件管理器中打开配置目录
-     - "⚙️ 重新配置路径" - 直接在界面中修改 nginx 配置目录路径（修改后自动关闭界面）
+- `$(server) Nginx: xtalent` - 显示当前使用的配置
+- `$(server) Nginx: 未配置` - 未选择配置时的显示
 
-#### 配置文件状态
+鼠标悬停可查看详细路径信息。
 
-- ✅ **当前使用**: 表示当前激活的配置文件（记住上次选择，下次打开时自动显示）
-- 📄 **点击切换**: 可以点击切换到该配置文件
-- 显示文件大小和最后修改时间便于管理
+### 切换配置
 
-## 配置文件格式支持
+#### 方式一：点击状态栏（推荐）
 
-支持以下 nginx 配置文件格式：
+1. 点击右下角的 Nginx 状态栏项
+2. 在弹出列表中选择要切换的配置
+3. 插件会自动：
+   - 创建临时配置文件
+   - 停止现有 nginx 进程
+   - 使用新配置启动 nginx
 
-- `.conf` 文件
-- `.nginx` 文件
+#### 方式二：命令面板
 
-## 故障排除
+1. 按 `Ctrl+Shift+P`（Mac: `Cmd+Shift+P`）
+2. 输入 `Nginx Easy Switcher: 显示nginx配置文件`
+3. 选择要切换的配置
 
-### 常见问题
+### 重启当前配置
 
-#### 1. "项目路径无效或未找到 nginx 配置文件"
+如果选择的是当前已使用的配置，插件会询问是否重启 nginx。
 
-**可能原因：**
+## ⚙️ 配置说明
 
-- nginx 配置目录路径配置错误
-- 指定目录中没有 `.conf` 或 `.nginx` 文件
-- 权限不足无法访问目录
+### 配置项
 
-**自动解决步骤：**
+插件提供以下配置选项：
 
-当遇到此错误时，扩展会自动弹出交互式对话框，提供以下解决方案：
+| 配置项                              | 默认值               | 说明                                   |
+| ----------------------------------- | -------------------- | -------------------------------------- |
+| `nginxEasySwitcher.nginxPath`       | `nginx/nginx-1.25.5` | Nginx 根目录（相对于工作区）           |
+| `nginxEasySwitcher.serversPath`     | `conf/servers`       | Server 配置目录（相对于 nginx 根目录） |
+| `nginxEasySwitcher.nginxExecutable` | `nginx.exe`          | Nginx 可执行文件名                     |
+| `nginxEasySwitcher.tempConfigName`  | `temp_nginx.conf`    | 临时配置文件名                         |
 
-1. **🔧 重新配置 nginx 路径** - 直接在对话框中输入正确的配置目录路径
-2. **📁 查看目录内容** - 在文件管理器中打开当前配置目录，帮助诊断问题
-3. **❓ 查看帮助文档** - 跳转到详细的故障排除指南
+### 修改配置的三种方式
 
-**手动解决步骤：**
+#### 方式一：通过命令（推荐）
 
-1. **验证目录路径**
+1. 按 `Ctrl+Shift+P` 打开命令面板
+2. 输入以下命令：
+   - `Nginx Easy Switcher: 设置nginx根目录路径`
+   - `Nginx Easy Switcher: 设置server配置文件目录`
+3. 在输入框中输入路径并确认
 
-   ```bash
-   # 检查目录是否存在
-   ls -la /path/to/your/nginx/config/
+#### 方式二：通过设置界面
 
-   # 检查是否有配置文件
-   ls -la /path/to/your/nginx/config/*.conf
-   ls -la /path/to/your/nginx/config/*.nginx
-   ```
+1. 打开设置（`Ctrl+,`）
+2. 搜索 `nginx easy switcher`
+3. 修改相应的配置项
 
-2. **重新配置项目**
+#### 方式三：编辑 settings.json
 
-   - 点击状态栏 `🔧 Nginx` 图标
-   - 选择项目管理选项
-   - 重新设置正确的 nginx 配置目录路径
-   - 或：在 webview 界面中直接点击 "⚙️ 重新配置路径" 按钮（修改后自动关闭界面）
-
-3. **常见配置路径：**
-   - Docker 环境：`/etc/nginx/conf.d/`
-   - 系统 nginx：`/etc/nginx/sites-available/`
-   - 项目内配置：`./nginx/` 或 `./config/nginx/`
-
-#### 2. 配置文件列表为空
-
-**检查事项：**
-
-- 确保文件扩展名是 `.conf` 或 `.nginx`
-- 确保文件不是隐藏文件（不以 `.` 开头）
-- 检查文件权限是否允许读取
-
-#### 3. 切换配置无反应
-
-**可能原因：**
-
-- nginx 服务未运行
-- 配置文件语法错误
-- 需要管理员权限进行文件操作
-
-**解决建议：**
-
-- 检查 nginx 服务状态：`sudo systemctl status nginx`
-- 验证配置文件语法：`sudo nginx -t`
-- 确保扩展有足够的文件访问权限
-
-### 调试技巧
-
-1. **查看扩展日志**
-
-   - 打开 VS Code 开发者控制台（帮助 → 切换开发者工具）
-   - 查看控制台输出的调试信息
-
-2. **手动验证配置**
-
-   ```bash
-   # 测试文件读取
-   cat /path/to/config/file.conf
-
-   # 检查文件权限
-   ls -l /path/to/config/
-
-   # 检查您的nginx配置目录
-   ls -la E:/llg/vscode-plugins/nginx-easy-switcher/nginx/servers/
-   ```
-
-3. **测试扩展功能**
-
-   ```typescript
-   // 在扩展目录运行测试
-   npm test
-
-   // 或者直接测试核心功能
-   npm run compile
-   ```
-
-## 命令
-
-- `Nginx Easy Switcher: 显示nginx配置文件` - 显示项目配置界面
-- `Nginx Easy Switcher: 刷新nginx配置状态` - 刷新配置状态
-
-## 高级配置
-
-### VS Code 设置
-
-扩展使用 VS Code 的配置系统，你可以在设置中查看和修改：
+在工作区的 `.vscode/settings.json` 中添加：
 
 ```json
 {
-  "nginxEasySwitcher.projects": [
-    {
-      "name": "我的项目",
-      "path": "/path/to/project",
-      "nginxPath": "/etc/nginx/sites-available/"
-    }
-  ]
+  "nginxEasySwitcher.nginxPath": "your/nginx/path",
+  "nginxEasySwitcher.serversPath": "your/servers/path",
+  "nginxEasySwitcher.nginxExecutable": "nginx.exe",
+  "nginxEasySwitcher.tempConfigName": "temp_nginx.conf"
 }
 ```
 
-### 多项目管理
+### 配置示例
 
-- 支持同时管理多个项目的 nginx 配置
-- 每个项目可以有独立的 nginx 配置目录
-- 项目名称支持别名，便于区分
+#### 示例 1：默认配置
 
-## 实际使用案例
-
-### 案例 1：多站点项目（如您的配置）
-
-```
-项目配置：
-- 项目名称: 多站点平台
-- 项目路径: /path/to/your/project/
-- nginx路径: /path/to/your/project/nginx/servers/
-
-适用场景：
-- 多个子站点的配置管理
-- 需要快速切换不同站点的配置
-- 项目内嵌的 nginx 配置管理
-
-您的配置情况：
-- 找到 3 个配置文件：xtalent-two.conf, xtalent.conf, vvip.conf
-- 支持一键切换任意配置文件
-- 显示文件大小和修改时间便于管理
+```json
+{
+  "nginxEasySwitcher.nginxPath": "nginx/nginx-1.25.5",
+  "nginxEasySwitcher.serversPath": "conf/servers"
+}
 ```
 
-### 案例 2：系统级 nginx 配置
+目录结构：
 
 ```
-项目配置：
-- 项目名称: 生产服务器
-- 项目路径: /var/www/
-- nginx路径: /etc/nginx/sites-available/
-
-适用场景：
-- 系统级的 nginx 配置管理
-- 生产环境的多站点部署
-- 需要统一管理的服务器配置
+工作区/
+└── nginx/
+    └── nginx-1.25.5/
+        ├── nginx.exe
+        ├── temp_nginx.conf
+        └── conf/
+            └── servers/
+                ├── vvip.conf
+                ├── xtalent.conf
+                └── xtalent-two.conf
 ```
 
-### 案例 3：开发环境配置
+#### 示例 2：自定义路径
 
-```
-项目配置：
-- 项目名称: 本地开发
-- 项目路径: /home/user/workspace/
-- nginx路径: /home/user/workspace/nginx/
-
-适用场景：
-- 本地开发环境的配置管理
-- 快速切换开发/测试环境配置
-- 团队共享的开发配置
-
-切换效果：
-- 点击界面中的配置文件立即生效
-- 可选择自动重启nginx服务或手动重启
-- 自动备份配置，支持一键回滚
-- 灵活的服务控制，适应不同使用场景
+```json
+{
+  "nginxEasySwitcher.nginxPath": "D:/tools/nginx",
+  "nginxEasySwitcher.serversPath": "config/sites"
+}
 ```
 
-## 🔧 技术实现
+目录结构：
 
-### 真正的 nginx 配置切换原理
+```
+D:/tools/nginx/
+├── nginx.exe
+└── config/
+    └── sites/
+        ├── site1.conf
+        ├── site2.conf
+        └── site3.conf
+```
 
-1. **智能文件处理**：
+详细配置说明请参考 [CONFIG.md](CONFIG.md)。
 
-   - 读取选定的 server 配置文件内容
-   - 自动生成包含基础 nginx 配置的完整配置文件
-   - 保留用户的 server 块配置不变
+## 🔧 工作原理
 
-2. **跨平台服务控制**：
+插件基于 `manage_nginx.bat` 脚本的逻辑实现：
 
-   - Windows: 使用 taskkill 和 start 命令控制 nginx.exe
-   - Linux/Mac: 智能尝试多种重启命令（systemctl、service、直接命令）
-   - 可选择自动重启或手动重启模式
-   - 自动检测平台并使用相应命令
+1. **扫描配置** - 扫描指定目录下的所有 `.conf` 文件
+2. **创建临时配置** - 根据选择的 server 配置生成临时配置文件
+3. **停止服务** - 使用 `taskkill /F /IM nginx.exe` 停止 nginx
+4. **启动服务** - 使用 `nginx.exe -c temp_nginx.conf` 启动新配置
 
-3. **安全保障机制**：
-   - 切换前自动备份当前配置文件
-   - 提供配置文件验证功能
-   - 支持一键回滚到备份配置
-   - 灵活的服务控制选项，避免不必要的服务中断
-
-### 配置文件结构
-
-生成的临时配置文件包含：
+临时配置文件格式：
 
 ```nginx
 #user  nobody;
@@ -364,61 +175,118 @@ events {
 http {
     include       conf/mime.types;
     default_type  application/octet-stream;
-    # ... 其他基础配置
+    server_names_hash_bucket_size 64;
 
-    # 包含您的server配置
-    include conf/servers/选定的配置文件.conf;
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log  logs/access.log  main;
+
+    sendfile        on;
+    keepalive_timeout  65;
+
+    # 包含选定的server配置
+    include conf/servers/your-config.conf;
 }
 ```
 
-## 开发
+## 📋 命令列表
 
-### 构建项目
+插件注册了以下命令：
+
+- `nginxEasySwitcher.showConfigs` - 显示 nginx 配置文件列表
+- `nginxEasySwitcher.refresh` - 刷新 nginx 配置状态
+- `nginxEasySwitcher.setNginxPath` - 设置 nginx 根目录路径
+- `nginxEasySwitcher.setServersPath` - 设置 server 配置文件目录
+
+## ❓ 常见问题
+
+### Q: 点击状态栏没有反应？
+
+**A:**
+
+1. 检查配置的目录是否存在且包含 `.conf` 文件
+2. 鼠标悬停在状态栏图标上，查看路径是否正确
+3. 使用命令修改配置：`Nginx Easy Switcher: 设置nginx根目录路径`
+
+### Q: 切换配置失败？
+
+**A:**
+
+1. 确认 nginx 路径配置正确
+2. 确保 VSCode 有足够的权限操作文件和进程
+3. 可能需要以管理员权限运行 VSCode
+4. 查看 VSCode 输出面板的错误信息
+
+### Q: 修改配置后没有生效？
+
+**A:**
+
+1. 按 `Ctrl+Shift+P`
+2. 执行 `Nginx Easy Switcher: 刷新nginx配置状态`
+3. 配置会自动重新加载，无需重启 VSCode
+
+### Q: 如何查看当前使用的配置？
+
+**A:**
+
+- 查看状态栏显示
+- 或打开 `temp_nginx.conf` 查看 `include` 指令
+
+## ⚠️ 注意事项
+
+1. **Windows 系统** - 目前仅支持 Windows 系统
+2. **路径配置** - 支持自定义路径，可通过配置灵活修改
+3. **管理员权限** - 某些情况下可能需要管理员权限
+4. **配置文件** - 确保 servers 目录下有可用的 `.conf` 文件
+5. **自动刷新** - 修改配置后无需重启，插件会自动重新加载
+
+## 📚 相关文档
+
+- [使用说明](USAGE.md) - 详细的使用指南
+- [配置文档](CONFIG.md) - 完整的配置说明
+
+## 🔨 开发
+
+### 编译
 
 ```bash
 npm install
 npm run compile
 ```
 
-### 运行测试
+### 监听模式
 
 ```bash
-npm run test
+npm run watch
 ```
 
-## 贡献
+### 打包
+
+```bash
+npm run package
+```
+
+## 📝 更新日志
+
+### v0.0.1 (当前版本)
+
+- ✨ 初始版本发布
+- 🚀 支持状态栏显示当前配置
+- 🔄 支持点击状态栏切换配置
+- ⚙️ 支持自定义 nginx 路径配置
+- 🔧 自动停止并重启 nginx 服务
+- 💾 记住当前使用的配置
+
+## 📄 许可证
+
+MIT License
+
+## 🤝 贡献
 
 欢迎提交 Issue 和 Pull Request！
 
-## 更新日志
+---
 
-### v1.1.0
-
-- ✨ 新增：webview 界面中直接重新配置 nginx 路径（修改后自动关闭界面）
-- ✨ 新增：可视化显示当前使用的配置文件（✅ 标记）
-- ✨ 新增：实时刷新功能，无需重新打开界面
-- ✨ 新增：智能界面管理：配置修改后自动关闭 webview 面板
-- ✨ 新增：配置状态持久化：记住上次选择的配置文件
-- 🚀 重大升级：实现真正的 nginx 服务控制，支持实际的配置文件切换和灵活的 nginx 重启选项
-- 🎨 改进：按钮样式和交互体验优化
-- 🛠️ 修复：错误处理和用户反馈改进
-
-### v1.0.0
-
-- 🚀 初始版本发布
-- 🔧 支持 nginx 配置文件切换
-- 📁 多项目管理
-- 🎨 美观的 webview 界面
-- 🛠️ 智能故障诊断和修复
-
-## 支持与反馈
-
-如果您在使用过程中遇到问题或有建议，可以：
-
-- 📖 查看本文档的故障排除部分
-- 🐛 在 GitHub 上提交 Issue
-- ⭐ 在 VS Code 扩展市场给好评
-
-## 许可证
-
-MIT License
+**享受便捷的 Nginx 配置切换体验！** 🎉

@@ -1,0 +1,17 @@
+{
+  // Nginx Easy Switcher 配置示例
+  // 复制此文件为 settings.json 并根据实际情况修改
+
+  // Nginx根目录路径（相对于工作区根目录）
+  "nginxEasySwitcher.nginxPath": "nginx/nginx-1.25.5",
+
+  // Server配置文件目录路径（相对于nginx根目录）
+  "nginxEasySwitcher.serversPath": "conf/servers",
+
+  // Nginx可执行文件名
+  "nginxEasySwitcher.nginxExecutable": "nginx.exe",
+
+  // 临时配置文件名称
+  "nginxEasySwitcher.tempConfigName": "temp_nginx.conf"
+}
+
