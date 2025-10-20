@@ -1,7 +1,7 @@
 {
   "name": "nginx-easy-switcher",
   "displayName": "Nginx Easy Switcher",
-  "description": "Easy switch Nginx configuration file, support multiple project management.",
+  "description": "Easily switch between different Nginx configuration files in your workspace.",
   "version": "0.0.1",
   "publisher": "LeonX",
   "icon": "images/icon.png",
@@ -22,9 +22,27 @@
   ],
   "main": "./dist/extension.js",
   "contributes": {
-    "commands": [],
+    "commands": [
+      {
+        "command": "nginxEasySwitcher.showConfigs",
+        "title": "显示nginx配置文件",
+        "category": "Nginx Easy Switcher"
+      },
+      {
+        "command": "nginxEasySwitcher.refresh",
+        "title": "刷新nginx配置状态",
+        "category": "Nginx Easy Switcher"
+      }
+    ],
     "configuration": {
-      "title": "Nginx Easy Switcher"
+      "title": "Nginx Easy Switcher",
+      "properties": {
+        "nginxEasySwitcher.projects": {
+          "type": "array",
+          "description": "配置的项目列表",
+          "default": []
+        }
+      }
     }
   },
   "scripts": {
